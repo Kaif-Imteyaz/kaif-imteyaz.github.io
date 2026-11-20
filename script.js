@@ -1,112 +1,152 @@
-const updates = [{
+const updates = [
+  {
     date: "Jul '26",
-    text: "Design Theater: A Benchmark for Generative UI was accepted at AIES 2026."
-  }, {
+    text: "Design Theater: A Benchmark for Generative UI was accepted at AIES 2026.",
+  },
+  {
     date: "Apr '26",
-    text: "Ranked 7<sup>th</sup> out of 2,000+ participants across a two-phase competition at AISEHack 2026, organized by <a href='https://www.anrf.in/' target='_blank' rel='noopener noreferrer' class='text-link'>ANRF</a> in collaboration with <a href='https://www.ibm.com/' target='_blank' rel='noopener noreferrer' class='text-link'>IBM</a> and <a href='https://www.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIT Delhi</a>, hosted at <a href='https://www.iiit.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIIT Hyderabad</a>."
-  }, {
+    text: "Ranked 7<sup>th</sup> out of 2,000+ participants across a two-phase competition at AISEHack 2026, organized by <a href='https://www.anrf.in/' target='_blank' rel='noopener noreferrer' class='text-link'>ANRF</a> in collaboration with <a href='https://www.ibm.com/' target='_blank' rel='noopener noreferrer' class='text-link'>IBM</a> and <a href='https://www.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIT Delhi</a>, hosted at <a href='https://www.iiit.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIIT Hyderabad</a>.",
+  },
+  {
     date: "Feb '26",
-    text: "Led a team to 2<sup>nd</sup> place at the AMD AI Reinforcement Learning Hackathon, leading LLM fine-tuning and optimization under strict latency constraints. The event was organized by <a href='https://www.amd.com/' target='_blank' rel='noopener noreferrer' class='text-link'>AMD</a>, <a href='https://scai.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>Yardi School of AI</a> at <a href='https://www.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIT Delhi</a>, and <a href='https://unsloth.ai/' target='_blank' rel='noopener noreferrer' class='text-link'>Unsloth AI</a>."
-  }, {
+    text: "Led a team to 2<sup>nd</sup> place at the AMD AI Reinforcement Learning Hackathon, leading LLM fine-tuning and optimization under strict latency constraints. The event was organized by <a href='https://www.amd.com/' target='_blank' rel='noopener noreferrer' class='text-link'>AMD</a>, <a href='https://scai.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>Yardi School of AI</a> at <a href='https://www.iitd.ac.in/' target='_blank' rel='noopener noreferrer' class='text-link'>IIT Delhi</a>, and <a href='https://unsloth.ai/' target='_blank' rel='noopener noreferrer' class='text-link'>Unsloth AI</a>.",
+  },
+  {
     date: "Jan '26",
-    text: "Developed Ink2Info, a health informatics solution that digitized handwritten prescriptions into structured Electronic Health Records (EHRs), bridging the critical gap between traditional paper-based clinical workflows and modern digital health infrastructure."
-  }, {
+    text: "Developed Ink2Info, a health informatics solution that digitized handwritten prescriptions into structured Electronic Health Records (EHRs), bridging the critical gap between traditional paper-based clinical workflows and modern digital health infrastructure.",
+  },
+  {
     date: "Nov '25",
-    text: "Worked on CATS (Culturally Adaptive Therapeutic System), an agentic system for physiotherapists that created personalized exercise videos aligned with patients' cultural backgrounds, showing exercises through culturally-appropriate demonstrations."
-  }, {
+    text: "Worked on CATS (Culturally Adaptive Therapeutic System), an agentic system for physiotherapists that created personalized exercise videos aligned with patients' cultural backgrounds, showing exercises through culturally-appropriate demonstrations.",
+  },
+  {
     date: "Oct '25",
-    text: "Deployed De-Tail, an experimental reasoning-transparent search assistant tool using OpenAI reasoner, featuring step-by-step thought chains and real-time web search integration with Tavily API."
-  }, {
+    text: "Deployed De-Tail, an experimental reasoning-transparent search assistant tool using OpenAI reasoner, featuring step-by-step thought chains and real-time web search integration with Tavily API.",
+  },
+  {
     date: "Sept '25",
-    text: "Started Data Science Internship with Prof. Aaditya Dar, economist at Amazon."
-  }, {
+    text: "Started Data Science Internship with Prof. Aaditya Dar, economist at Amazon.",
+  },
+  {
     date: "Sep '25",
-    text: "Submitted poster to India HCI 2025 on co-designing agentic AI, WhatsApp-native performance dashboards for government officers, with public sector workers as design partners."
-  }, {
+    text: "Submitted poster to India HCI 2025 on co-designing agentic AI, WhatsApp-native performance dashboards for government officers, with public sector workers as design partners.",
+  },
+  {
     date: "Aug '25",
-    text: "Completed research internship at Michigan State University with Prof. Prabhat Barnwal, built and deployed Sewa Assist and Peer Knowledge Exchange Platform."
-  }, {
+    text: "Completed research internship at Michigan State University with Prof. Prabhat Barnwal, built and deployed Sewa Assist and Peer Knowledge Exchange Platform.",
+  },
+  {
     date: "May '25",
-    text: "Completed Lawgic, an AI powered legal document analyzer using fine-tuned transformer models for Indian court data, as a college minor project."
-  }, {
+    text: "Completed Lawgic, an AI powered legal document analyzer using fine-tuned transformer models for Indian court data, as a college minor project.",
+  },
+  {
     date: "Apr '24",
-    text: "Built and shipped the official website for the International Conference on Sustainability and Digitalization at Jamia Hamdard, handling the full conference tech infrastructure end-to-end."
-  }, {
+    text: "Built and shipped the official website for the International Conference on Sustainability and Digitalization at Jamia Hamdard, handling the full conference tech infrastructure end-to-end.",
+  },
+  {
     date: "Oct '23",
-    text: "Built Vulture web vulnerability scanner using OWASP ZAP API, ranked top 10 among 100+ submissions at university hackathon."
-  }];
+    text: "Built Vulture web vulnerability scanner using OWASP ZAP API, ranked top 10 among 100+ submissions at university hackathon.",
+  },
+];
 
-const research = [{
-    title: "Design Theater: A Benchmark for Generative UI",
-    authors: "Md Kaif Imteyaz",
-    status: "LLM Benchmarking | Accepted, AIES 2026",
-    description: "Developed a benchmark to measure authenticity gaps between generated reasoning traces and actual model behavior through systematic evaluation and interpretability analysis.",
-    image: "public/design.png",
+const research = [
+  {
+    title: "Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in Generative UI Tools",
+    authors: "Kashif Imteyaz, Kaif Imteyaz, Nakul Rajpal, Kaif Shaikh, Michael Muller and Saiph Savage",
+    status: "Published at AAAI/AIES 2026",
+    description:
+      "Developed a benchmark to measure authenticity gaps between generated reasoning traces and actual model behavior through systematic evaluation and interpretability analysis.",
+    image: "public/res/design.png",
     alt: "Design Theater LLM benchmarking research",
     link: "https://arxiv.org/pdf/2607.22928",
     linkText: "Paper",
     link2: "https://github.com/kashifimteyaza/design-theater.io",
-    linkText2: "Repo"
-  }, {
+    linkText2: "Repo",
+  },
+  {
     title: "Episode-Aware PM2.5 Forecasting Across India",
     authors: "Md Kaif Imteyaz",
-    status: "Spatiotemporal Deep Learning | Ongoing Research",
-    description: "Designed a spatiotemporal deep learning model for country-level PM2.5 forecasting over a 140x124 grid at 25 km resolution, predicting 16 future hours from a 10-hour lookback across 26 input channels with no future meteorological context.",
-    image: "public/spato-temp.png",
-    alt: "PM2.5 spatiotemporal forecasting heatmap across India"
-  }, {
+    status: "Spatiotemporal Deep Learning ",
+    description:
+      "Designed a spatiotemporal deep learning model for country-level PM2.5 forecasting over a 140x124 grid at 25 km resolution, predicting 16 future hours from a 10-hour lookback across 26 input channels with no future meteorological context.",
+    image: "public/res/spato-temp.png",
+    alt: "PM2.5 spatiotemporal forecasting heatmap across India",
+  },
+  {
     title: "CATS: Culturally Adaptive Therapeutic System",
     authors: "Md Kaif Imteyaz",
     status: "Agentic AI | Final Undergraduate Project",
-    description: "Designed an agentic AI system for physiotherapists that generates personalized exercise videos aligned with patients' cultural backgrounds, while providing real-time AI posture analysis, automated exercise monitoring, and intelligent voice coaching to support rehabilitation and treatment adherence.",
-    image: "public/cats-ui.png",
+    description:
+      "Designed an agentic AI system for physiotherapists that generates personalized exercise videos aligned with patients' cultural backgrounds, while providing real-time AI posture analysis, automated exercise monitoring, and intelligent voice coaching to support rehabilitation and treatment adherence.",
+    image: "public/res/cats-ui.png",
     alt: "CATS physiotherapy system",
     link: "https://github.com/Kaif-Imteyaz/CATS",
-    linkText: "Repository"
-  }];
+    linkText: "Repository",
+  },
+];
 
-const projects = [{
+const projects = [
+  {
+    title: "Design Theater",
+    tech: "Full-Stack Development, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, CI/CD, Application Security",
+    year: "2026",
+    description:
+      "Developed a full-stack research and community platform for evaluating AI-generated interfaces. Implemented user authentication, PostgreSQL Row-Level Security, role-based access control, an in-browser code editor using Monaco and Sandpack, gamification, user profiles and admin moderation. Established CI/CD pipelines using GitHub Actions and Docker, integrating automated testing with Vitest and Playwright, security analysis with Semgrep, secret scanning with Gitleaks and dependency auditing.",
+    image: "public/projects/design-theater.png",
+    alt: "Design Theater research and community platform",
+    link: "http://designtheaters.com/",
+    linkText: "Live Project",
+  },
+  {
     title: "Ink2Info: Digitizing Health Informatics",
     tech: "Intelligent Document Processing (IDP), Clinical Data Standardization, Computer Vision",
     year: "2026",
-    description: "Developed a prescription digitization pipeline using OpenAI and Gemma 7B with a Fabric.js canvas for real-time handwriting extraction, directly modifying inference behavior of the underlying models for domain adaptation. Implemented role-based access control with HMAC-signed QR codes for secure data sharing across multiple user roles.",
-    image: "public/ink2info.png",
+    description:
+      "Developed a prescription digitization pipeline using OpenAI and Gemma 7B with a Fabric.js canvas for real-time handwriting extraction, directly modifying inference behavior of the underlying models for domain adaptation. Implemented role-based access control with HMAC-signed QR codes for secure data sharing across multiple user roles.",
+    image: "public/projects/ink2info.png",
     alt: "Ink2Info prescription digitizer",
     link: "https://github.com/Kaif-Imteyaz/Ink2Info",
-    linkText: "Repository"
-  }, {
+    linkText: "Repository",
+  },
+  {
     title: "De-Tail: Agentic AI Search Assistant",
     tech: "LLMs, RAG, Chain-of-Thought Reasoning, Agentic Workflows",
     year: "2025",
-    description: "Engineered a retrieval-augmented generation pipeline that exposes its full step-by-step reasoning chain, integrating OpenAI Reasoner with Tavily API for real-time web retrieval. Designed end-to-end retrieval flow from query intake through document fetching, reranking signal generation, and response synthesis, with full transparency at each stage.",
-    image: "public/detail-ui.png",
+    description:
+      "Engineered a retrieval-augmented generation pipeline that exposes its full step-by-step reasoning chain, integrating OpenAI Reasoner with Tavily API for real-time web retrieval. Designed end-to-end retrieval flow from query intake through document fetching, reranking signal generation, and response synthesis, with full transparency at each stage.",
+    image: "public/projects/detail-ui.png",
     alt: "De-Tail project",
     link: "https://github.com/Kaif-Imteyaz/De-Tail",
-    linkText: "Repository"
-  }, {
+    linkText: "Repository",
+  },
+  {
     title: "Anti-Corrupt Infrastructure",
     tech: "Full-Stack System Design, GovTech Architecture, AI-Driven Auditing",
     year: "2025",
-    description: "Developed AI-based platform to ensure transparency in infrastructure projects and prevent corruption. Automated systems for project tracking, fund allocation, and milestone verification.",
-    image: "public/antiCorrupt-UI.png",
+    description:
+      "Developed AI-based platform to ensure transparency in infrastructure projects and prevent corruption. Automated systems for project tracking, fund allocation, and milestone verification.",
+    image: "public/projects/antiCorrupt-UI.png",
     alt: "Anti-Corrupt Infrastructure project",
     link: "https://github.com/Kaif-Imteyaz/Anti-Corrupt-Infra",
-    linkText: "Repository"
-  }, {
+    linkText: "Repository",
+  },
+  {
     title: "Vulture: Vulnerability Scanner",
     tech: "Automated Security Testing (DAST), Vulnerability Scanning",
     year: "2023",
-    description: "Built web app identifying vulnerabilities using OWASP ZAP API during 2-day hackathon. Ranked among top 10 projects among 100+ submissions.",
-    image: "public/vulture.png",
+    description:
+      "Built web app identifying vulnerabilities using OWASP ZAP API during 2-day hackathon. Ranked among top 10 projects among 100+ submissions.",
+    image: "public/projects/vulture.png",
     alt: "Vulture project",
     link: "https://www.youtube.com/watch?v=Vt5HbBhyJlA",
-    linkText: "Demo Video"
-  }];
+    linkText: "Demo Video",
+  },
+];
 
 const profile = {
   name: "Md Kaif Imteyaz",
   greeting: "Hey, I'm Kaif.",
-  profileImage: "public/xyz.jpg"
+  profileImage: "public/profile/xyz.jpg",
 };
 
 let projectsExpanded = false;
@@ -168,8 +208,14 @@ function closeMobileMenu() {
 }
 
 // Walking cat ambient strip
-const WALK_FRAMES = [[-96, 0], [-96, -32]];
-const SLEEP_FRAMES = [[-64, 0], [-64, -32]];
+const WALK_FRAMES = [
+  [-96, 0],
+  [-96, -32],
+];
+const SLEEP_FRAMES = [
+  [-64, 0],
+  [-64, -32],
+];
 const CAT_TIRED = [-96, -64];
 const CAT_ALERT = [-224, -96];
 // Cat walks slowly: each milestone (dot-to-dot) takes ~5.5s to cover
@@ -189,9 +235,13 @@ let YEAR_COLOR_MAP = null;
 let YEAR_COUNT_MAP = null;
 
 function buildYearColorMap() {
-  const years = [...new Set(updates.map(u => 2000 + Number(u.date.split(" '")[1])))].sort((a, b) => a - b);
+  const years = [
+    ...new Set(updates.map((u) => 2000 + Number(u.date.split(" '")[1]))),
+  ].sort((a, b) => a - b);
   const map = {};
-  years.forEach((y, i) => { map[y] = YEAR_PALETTE[i % YEAR_PALETTE.length]; });
+  years.forEach((y, i) => {
+    map[y] = YEAR_PALETTE[i % YEAR_PALETTE.length];
+  });
   return map;
 }
 
@@ -229,7 +279,7 @@ function makeWalkState() {
     alertTimer: null,
     paused: false,
     sleeping: false,
-    alerting: false
+    alerting: false,
   };
 }
 
@@ -352,7 +402,7 @@ function spawnMilestone() {
   const gameW = catRunGame.clientWidth || 600;
   const rightmost = walkState.milestones.reduce(
     (m, ms) => Math.max(m, ms.x),
-    -Infinity
+    -Infinity,
   );
 
   // One full loop completed → reset to the newest update
@@ -366,12 +416,16 @@ function spawnMilestone() {
   const year = yearOfUpdate(update);
 
   // Fixed spacing between milestones
-  const x = rightmost === -Infinity
-    ? Math.max(gameW - 20, MILESTONE_SPACING)
-    : rightmost + MILESTONE_SPACING;
+  const x =
+    rightmost === -Infinity
+      ? Math.max(gameW - 20, MILESTONE_SPACING)
+      : rightmost + MILESTONE_SPACING;
 
   // Bridge on year change. Skip pause when EITHER side of the bridge is a 1-update year (23, 24)
-  if (walkState.lastSpawnedYear !== null && year !== walkState.lastSpawnedYear) {
+  if (
+    walkState.lastSpawnedYear !== null &&
+    year !== walkState.lastSpawnedYear
+  ) {
     const prevCount = YEAR_COUNT_MAP.get(walkState.lastSpawnedYear) || 0;
     const nextCount = YEAR_COUNT_MAP.get(year) || 0;
     const skipPause = prevCount <= 1 || nextCount <= 1;
@@ -379,7 +433,7 @@ function spawnMilestone() {
       x: x - MILESTONE_SPACING / 2,
       year,
       color: YEAR_COLOR_MAP[year] || "var(--text-light)",
-      hasPaused: skipPause
+      hasPaused: skipPause,
     });
   }
   walkState.lastSpawnedYear = year;
@@ -387,8 +441,10 @@ function spawnMilestone() {
   // Penultimate-of-year: NEXT is same year, ONE-AFTER is different year
   const peek1 = walkState.nextUpdateIdx + 1;
   const peek2 = walkState.nextUpdateIdx + 2;
-  const nextInSameYear = peek1 < updates.length && yearOfUpdate(updates[peek1]) === year;
-  const twoInSameYear = peek2 < updates.length && yearOfUpdate(updates[peek2]) === year;
+  const nextInSameYear =
+    peek1 < updates.length && yearOfUpdate(updates[peek1]) === year;
+  const twoInSameYear =
+    peek2 < updates.length && yearOfUpdate(updates[peek2]) === year;
   const isPenultimateOfYear = nextInSameYear && !twoInSameYear;
   // Last of loop: this is the final (oldest) update — cat rests after triggering it
   const isLastOfLoop = walkState.nextUpdateIdx === updates.length - 1;
@@ -401,7 +457,7 @@ function spawnMilestone() {
     isPenultimateOfYear,
     isLoopStart: wrapping,
     isLastOfLoop,
-    endedYear: year
+    endedYear: year,
   });
   walkState.nextUpdateIdx++;
 }
@@ -441,7 +497,8 @@ function renderMilestones() {
         <div class="cat-run-bridge-label">'${String(br.year).slice(-2)}</div>
       `;
     } else {
-      el.querySelector(".cat-run-bridge-label").textContent = `'${String(br.year).slice(-2)}`;
+      el.querySelector(".cat-run-bridge-label").textContent =
+        `'${String(br.year).slice(-2)}`;
     }
   }
 }
@@ -511,11 +568,11 @@ function walkTick() {
   }
 
   if (!s.paused && !s.alerting) {
-    s.milestones = s.milestones.filter(ms => ms.x > -20);
-    s.bridges = s.bridges.filter(br => br.x > -BRIDGE_WIDTH);
+    s.milestones = s.milestones.filter((ms) => ms.x > -20);
+    s.bridges = s.bridges.filter((br) => br.x > -BRIDGE_WIDTH);
 
     const rightmost = s.milestones.length
-      ? Math.max(...s.milestones.map(ms => ms.x))
+      ? Math.max(...s.milestones.map((ms) => ms.x))
       : -Infinity;
     const gameW = catRunGame.clientWidth || 600;
     if (rightmost < gameW - MILESTONE_SPACING) {
@@ -559,7 +616,7 @@ function initWalkingCat() {
       x: Math.min(gameW - 60, CAT_TRIGGER_X + 90),
       update: firstUpdate,
       triggered: false,
-      color: colorForUpdate(firstUpdate)
+      color: colorForUpdate(firstUpdate),
     });
     walkState.nextUpdateIdx = 1;
     walkState.lastSpawnedYear = yearOfUpdate(firstUpdate);
@@ -573,13 +630,16 @@ function initWalkingCat() {
     setTimeout(() => timelineHint.classList.remove("visible"), 3000);
   };
   if (updatesSection && "IntersectionObserver" in window) {
-    const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        obs.disconnect();
-        setTimeout(startWalking, 1500);
-        setTimeout(showTimelineHint, 2500);
-      }
-    }, { threshold: 0.35 });
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          obs.disconnect();
+          setTimeout(startWalking, 1500);
+          setTimeout(showTimelineHint, 2500);
+        }
+      },
+      { threshold: 0.35 },
+    );
     obs.observe(updatesSection);
   } else {
     walkState.sleepTimer = setTimeout(startWalking, 4500);
@@ -607,8 +667,19 @@ function initWalkingCat() {
 
 // Horizontal-spine timeline (revealed on demand)
 const MONTHS = {
-  Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
-  Jul: 7, Aug: 8, Sep: 9, Sept: 9, Oct: 10, Nov: 11, Dec: 12
+  Jan: 1,
+  Feb: 2,
+  Mar: 3,
+  Apr: 4,
+  May: 5,
+  Jun: 6,
+  Jul: 7,
+  Aug: 8,
+  Sep: 9,
+  Sept: 9,
+  Oct: 10,
+  Nov: 11,
+  Dec: 12,
 };
 
 function parseUpdateDate(str) {
@@ -623,7 +694,9 @@ let expandedYear = null;
 let timelinePoints = null;
 
 function computeYearSegments() {
-  const years = [...new Set(timelinePoints.map(p => Math.floor(p.t / 12)))].sort((a, b) => a - b);
+  const years = [
+    ...new Set(timelinePoints.map((p) => Math.floor(p.t / 12))),
+  ].sort((a, b) => a - b);
   const n = years.length;
   if (n === 0) return { years: [], segments: {} };
   if (expandedYear === null || !years.includes(expandedYear)) {
@@ -648,9 +721,8 @@ function xOfPoint(p, segments, rankByYear) {
   const rank = info.ranks.get(p.i);
   // Compress within-year spread: use middle 50% of segment (25% padding each side)
   const PAD = 0.25;
-  const frac = info.count === 1
-    ? 0.5
-    : PAD + (rank / (info.count - 1)) * (1 - 2 * PAD);
+  const frac =
+    info.count === 1 ? 0.5 : PAD + (rank / (info.count - 1)) * (1 - 2 * PAD);
   return seg.x + frac * seg.w;
 }
 
@@ -661,23 +733,31 @@ function buildTimeline() {
   const rankByYear = new Map();
   for (const y of years) {
     const inYear = timelinePoints
-      .filter(p => Math.floor(p.t / 12) === y)
+      .filter((p) => Math.floor(p.t / 12) === y)
       .sort((a, b) => a.t - b.t);
     const ranks = new Map();
     inYear.forEach((p, k) => ranks.set(p.i, k));
     rankByYear.set(y, { ranks, count: inYear.length });
   }
 
-  timelineDots.innerHTML = timelinePoints.map(p =>
-    `<span class="timeline-dot" style="left:${xOfPoint(p, segments, rankByYear)}%" data-idx="${p.i}"></span>`
-  ).join("");
+  timelineDots.innerHTML = timelinePoints
+    .map(
+      (p) =>
+        `<span class="timeline-dot" style="left:${xOfPoint(p, segments, rankByYear)}%" data-idx="${p.i}"></span>`,
+    )
+    .join("");
 
-  timelineYears.innerHTML = years.map(y => {
-    const seg = segments[y];
-    const cls = y === expandedYear ? "timeline-year expanded" : "timeline-year";
-    return `<span class="timeline-year-tick" style="left:${seg.x}%"></span>` +
-           `<span class="${cls}" style="left:${seg.x}%" data-year="${y}">'${String(y).slice(-2)}</span>`;
-  }).join("");
+  timelineYears.innerHTML = years
+    .map((y) => {
+      const seg = segments[y];
+      const cls =
+        y === expandedYear ? "timeline-year expanded" : "timeline-year";
+      return (
+        `<span class="timeline-year-tick" style="left:${seg.x}%"></span>` +
+        `<span class="${cls}" style="left:${seg.x}%" data-year="${y}">'${String(y).slice(-2)}</span>`
+      );
+    })
+    .join("");
 }
 
 function renderTimeline() {
@@ -688,7 +768,10 @@ function renderTimeline() {
   for (let i = 0; i < dots.length; i++) {
     const idx = Number(dots[i].dataset.idx);
     dots[i].classList.toggle("active", idx === pinnedIdx);
-    dots[i].classList.toggle("previewing", hoveredIdx !== null && idx === hoveredIdx && idx !== pinnedIdx);
+    dots[i].classList.toggle(
+      "previewing",
+      hoveredIdx !== null && idx === hoveredIdx && idx !== pinnedIdx,
+    );
   }
 
   const u = updates[displayed];
@@ -752,8 +835,13 @@ function initTimeline() {
 
   updatesTimeline.tabIndex = 0;
   updatesTimeline.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); stepTimeline(-1); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); stepTimeline(+1); }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepTimeline(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepTimeline(+1);
+    }
   });
 }
 
@@ -773,7 +861,9 @@ function initShowAllUpdates() {
 }
 
 function renderResearch() {
-  researchList.innerHTML = research.map((r) => `
+  researchList.innerHTML = research
+    .map(
+      (r) => `
       <div class="research-item">
         <div class="research-image">
           <img src="${r.image}" alt="${r.alt}" loading="lazy">
@@ -785,15 +875,20 @@ function renderResearch() {
           <p class="research-description">${r.description}</p>
           ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="project-link">${r.linkText}</a>` : ""}
           ${r["link2"] ? `<a href="${r["link2"]}" target="_blank" rel="noopener noreferrer" class="project-link">${r["linkText2"]}</a>` : ""}
+          ${r["link3"] ? `<a href="${r["link3"]}" target="_blank" rel="noopener noreferrer" class="project-link">${r["linkText3"]}</a>` : ""}
         </div>
       </div>
-    `).join("");
+    `,
+    )
+    .join("");
 }
 
 function renderProjects() {
   const count = projectsExpanded ? projects.length : 4;
   const visible = projects.slice(0, count);
-  projectsList.innerHTML = visible.map((p) => `
+  projectsList.innerHTML = visible
+    .map(
+      (p) => `
       <div class="project-item">
         <div class="project-image">
           <img src="${p.image}" alt="${p.alt}" loading="lazy">
@@ -805,7 +900,9 @@ function renderProjects() {
           <p class="project-description">${p.description}</p>
         </div>
       </div>
-    `).join("");
+    `,
+    )
+    .join("");
   if (projects.length > 4) {
     toggleProjectsBtn.style.display = "inline-block";
     toggleProjectsBtn.textContent = projectsExpanded ? "See less" : "See more";
@@ -835,7 +932,8 @@ function initScrollTop() {
 (function initContextMenu() {
   const menu = document.createElement("div");
   menu.id = "custom-context-menu";
-  menu.innerHTML = "<ul><li id='ctx-new-tab'>Open in new tab</li><li id='ctx-open-mail'>Open in mail app</li><li id='ctx-copy-link'>Copy link</li><li id='ctx-copy-email'>Copy email</li><li id='ctx-copy-text'>Copy</li></ul>";
+  menu.innerHTML =
+    "<ul><li id='ctx-new-tab'>Open in new tab</li><li id='ctx-open-mail'>Open in mail app</li><li id='ctx-copy-link'>Copy link</li><li id='ctx-copy-email'>Copy email</li><li id='ctx-copy-text'>Copy</li></ul>";
   document.body.appendChild(menu);
 
   const newTabItem = document.getElementById("ctx-new-tab");
@@ -860,7 +958,10 @@ function initScrollTop() {
       return;
     }
     currentLink = linkEl || null;
-    const isEmail = linkEl && (linkEl.href.toLowerCase().startsWith("mailto:") || !!linkEl.dataset.addr);
+    const isEmail =
+      linkEl &&
+      (linkEl.href.toLowerCase().startsWith("mailto:") ||
+        !!linkEl.dataset.addr);
     newTabItem.style.display = linkEl && !isEmail ? "" : "none";
     copyLinkItem.style.display = linkEl && !isEmail ? "" : "none";
     openMailItem.style.display = isEmail ? "" : "none";
@@ -869,8 +970,10 @@ function initScrollTop() {
     menu.style.display = "block";
     const menuW = menu.offsetWidth || 160;
     const menuH = menu.offsetHeight || 40;
-    const x = e.clientX + menuW > window.innerWidth ? e.clientX - menuW : e.clientX;
-    const y = e.clientY + menuH > window.innerHeight ? e.clientY - menuH : e.clientY;
+    const x =
+      e.clientX + menuW > window.innerWidth ? e.clientX - menuW : e.clientX;
+    const y =
+      e.clientY + menuH > window.innerHeight ? e.clientY - menuH : e.clientY;
     menu.style.left = x + "px";
     menu.style.top = y + "px";
   });
@@ -902,8 +1005,11 @@ function initScrollTop() {
   });
   openMailItem.addEventListener("click", () => {
     if (currentLink) {
-      const addr = currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
-      const gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(addr);
+      const addr =
+        currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
+      const gmail =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        encodeURIComponent(addr);
       const iframe = document.createElement("iframe");
       iframe.style.display = "none";
       iframe.src = "mailto:" + addr;
@@ -919,7 +1025,8 @@ function initScrollTop() {
   });
   copyEmailItem.addEventListener("click", () => {
     if (currentLink) {
-      const addr = currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
+      const addr =
+        currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
       navigator.clipboard.writeText(addr);
       toast("Email copied");
     }
@@ -970,7 +1077,8 @@ document.addEventListener("DOMContentLoaded", () => {
   contactEmail.addEventListener("click", (e) => {
     e.preventDefault();
     const gmail =
-      "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(emailAddr);
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(emailAddr);
     const start = Date.now();
     const onBlur = () => {
       cleanup();
