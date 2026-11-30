@@ -49,7 +49,7 @@ const updates = [
   },
 ];
 
-const research = [
+const publications = [
   {
     title: "Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in Generative UI Tools",
     authors: "Kashif Imteyaz, Kaif Imteyaz, Nakul Rajpal, Kaif Shaikh, Michael Muller and Saiph Savage",
@@ -62,7 +62,12 @@ const research = [
     linkText: "Paper",
     link2: "https://github.com/kashifimteyaza/design-theater.io",
     linkText2: "Repo",
+    link3: "https://designtheaters.com/",
+    linkText3: "Live",
   },
+]
+
+const research = [
   {
     title: "Episode-Aware PM2.5 Forecasting Across India",
     authors: "Md Kaif Imteyaz",
@@ -86,17 +91,17 @@ const research = [
 ];
 
 const projects = [
-  {
-    title: "Design Theater",
-    tech: "Full-Stack Development, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, CI/CD, Application Security",
-    year: "2026",
-    description:
-      "Developed a full-stack research and community platform for evaluating AI-generated interfaces. Implemented user authentication, PostgreSQL Row-Level Security, role-based access control, an in-browser code editor using Monaco and Sandpack, gamification, user profiles and admin moderation. Established CI/CD pipelines using GitHub Actions and Docker, integrating automated testing with Vitest and Playwright, security analysis with Semgrep, secret scanning with Gitleaks and dependency auditing.",
-    image: "public/projects/design-theater.png",
-    alt: "Design Theater research and community platform",
-    link: "http://designtheaters.com/",
-    linkText: "Live Project",
-  },
+  // {
+  //   title: "Design Theater",
+  //   tech: "Full-Stack Development, Next.js, React, TypeScript, PostgreSQL, Supabase, Docker, CI/CD, Application Security",
+  //   year: "2026",
+  //   description:
+  //     "Developed a full-stack research and community platform for evaluating AI-generated interfaces. Implemented user authentication, PostgreSQL Row-Level Security, role-based access control, an in-browser code editor using Monaco and Sandpack, gamification, user profiles and admin moderation. Established CI/CD pipelines using GitHub Actions and Docker, integrating automated testing with Vitest and Playwright, security analysis with Semgrep, secret scanning with Gitleaks and dependency auditing.",
+  //   image: "public/projects/design-theater.png",
+  //   alt: "Design Theater research and community platform",
+  //   link: "http://designtheaters.com/",
+  //   linkText: "Live Project",
+  // },
   {
     title: "Ink2Info: Digitizing Health Informatics",
     tech: "Intelligent Document Processing (IDP), Clinical Data Standardization, Computer Vision",
@@ -143,12 +148,6 @@ const projects = [
   },
 ];
 
-const profile = {
-  name: "Md Kaif Imteyaz",
-  greeting: "Hey, I'm Kaif.",
-  profileImage: "public/profile/xyz.jpg",
-};
-
 let projectsExpanded = false;
 
 const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
@@ -169,6 +168,7 @@ const timelineYears = document.getElementById("timelineYears");
 const timelineActive = document.getElementById("timelineActive");
 const timelinePrev = document.getElementById("timelinePrev");
 const timelineNext = document.getElementById("timelineNext");
+const publicationsList = document.getElementById("publicationsList");
 const researchList = document.getElementById("researchList");
 const projectsList = document.getElementById("projectsList");
 const toggleProjectsBtn = document.getElementById("toggleProjectsBtn");
@@ -860,6 +860,29 @@ function initShowAllUpdates() {
   });
 }
 
+function renderPublications() {
+  publicationsList.innerHTML = publications
+    .map(
+      (p) => `
+      <div class="research-item">
+        <div class="research-image">
+          <img src="${p.image}" alt="${p.alt}" loading="lazy">
+        </div>
+        <div class="research-content">
+          <h3 class="research-title">${p.title}</h3>
+          <p class="research-authors">Authors: ${p.authors.replace("Kaif Imteyaz", "<strong>Kaif Imteyaz</strong>")}</p>
+          <p class="research-status">${p.status}</p>
+          <p class="project-description">${p.description}</p>
+          ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${p.linkText}</a>` : ""}
+          ${p.link2 ? `<a href="${p.link2}" target="_blank" rel="noopener noreferrer" class="project-link">${p.linkText2}</a>` : ""}
+          ${p.link3 ? `<a href="${p.link3}" target="_blank" rel="noopener noreferrer" class="project-link">${p.linkText3}</a>` : ""}
+        </div>
+      </div>
+    `,
+    )
+    .join("");
+}
+
 function renderResearch() {
   researchList.innerHTML = research
     .map(
@@ -913,7 +936,8 @@ function renderProjects() {
 
 function renderFooter() {
   const year = new Date().getFullYear();
-  footerText.textContent = `© ${year} ${profile.name}`;
+  const siteName = document.querySelector(".logo").textContent.trim();
+  footerText.textContent = `© ${year} ${siteName}`;
 }
 
 function initScrollTop() {
@@ -929,133 +953,10 @@ function initScrollTop() {
   });
 }
 
-(function initContextMenu() {
-  const menu = document.createElement("div");
-  menu.id = "custom-context-menu";
-  menu.innerHTML =
-    "<ul><li id='ctx-new-tab'>Open in new tab</li><li id='ctx-open-mail'>Open in mail app</li><li id='ctx-copy-link'>Copy link</li><li id='ctx-copy-email'>Copy email</li><li id='ctx-copy-text'>Copy</li></ul>";
-  document.body.appendChild(menu);
-
-  const newTabItem = document.getElementById("ctx-new-tab");
-  const openMailItem = document.getElementById("ctx-open-mail");
-  const copyLinkItem = document.getElementById("ctx-copy-link");
-  const copyEmailItem = document.getElementById("ctx-copy-email");
-  const copyTextItem = document.getElementById("ctx-copy-text");
-
-  let currentLink = null;
-  let selectedText = "";
-
-  document.addEventListener("mousedown", () => {
-    selectedText = window.getSelection().toString().trim();
-  });
-
-  document.addEventListener("contextmenu", (e) => {
-    e.preventDefault();
-    const linkEl = e.target.closest("a[href]");
-    const text = selectedText;
-    if (!linkEl && !text) {
-      menu.style.display = "none";
-      return;
-    }
-    currentLink = linkEl || null;
-    const isEmail =
-      linkEl &&
-      (linkEl.href.toLowerCase().startsWith("mailto:") ||
-        !!linkEl.dataset.addr);
-    newTabItem.style.display = linkEl && !isEmail ? "" : "none";
-    copyLinkItem.style.display = linkEl && !isEmail ? "" : "none";
-    openMailItem.style.display = isEmail ? "" : "none";
-    copyEmailItem.style.display = isEmail ? "" : "none";
-    copyTextItem.style.display = !linkEl && text ? "" : "none";
-    menu.style.display = "block";
-    const menuW = menu.offsetWidth || 160;
-    const menuH = menu.offsetHeight || 40;
-    const x =
-      e.clientX + menuW > window.innerWidth ? e.clientX - menuW : e.clientX;
-    const y =
-      e.clientY + menuH > window.innerHeight ? e.clientY - menuH : e.clientY;
-    menu.style.left = x + "px";
-    menu.style.top = y + "px";
-  });
-
-  const toast = (msg) => {
-    if (typeof window.__showToast === "function") window.__showToast(msg);
-  };
-
-  newTabItem.addEventListener("click", () => {
-    if (currentLink) {
-      window.open(currentLink.href, "_blank", "noopener,noreferrer");
-      toast("Opened in new tab");
-    }
-    menu.style.display = "none";
-  });
-  copyLinkItem.addEventListener("click", () => {
-    if (currentLink) {
-      navigator.clipboard.writeText(currentLink.href);
-      toast("Link copied");
-    }
-    menu.style.display = "none";
-  });
-  copyTextItem.addEventListener("click", () => {
-    if (selectedText) {
-      navigator.clipboard.writeText(selectedText);
-      toast("Text copied");
-    }
-    menu.style.display = "none";
-  });
-  openMailItem.addEventListener("click", () => {
-    if (currentLink) {
-      const addr =
-        currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
-      const gmail =
-        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-        encodeURIComponent(addr);
-      const iframe = document.createElement("iframe");
-      iframe.style.display = "none";
-      iframe.src = "mailto:" + addr;
-      document.body.appendChild(iframe);
-      setTimeout(() => {
-        iframe.remove();
-        if (!document.hidden) {
-          window.open(gmail, "_blank", "noopener,noreferrer");
-        }
-      }, 1000);
-    }
-    menu.style.display = "none";
-  });
-  copyEmailItem.addEventListener("click", () => {
-    if (currentLink) {
-      const addr =
-        currentLink.dataset.addr || currentLink.href.replace(/^mailto:/i, "");
-      navigator.clipboard.writeText(addr);
-      toast("Email copied");
-    }
-    menu.style.display = "none";
-  });
-
-  const hide = () => (menu.style.display = "none");
-  document.addEventListener("click", hide);
-  document.addEventListener("scroll", hide, true);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hide();
-  });
-})();
-
-document.addEventListener("keydown", (e) => {
-  if (
-    e.key === "F12" ||
-    (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key)) ||
-    (e.ctrlKey && e.key.toLowerCase() === "u")
-  ) {
-    e.preventDefault();
-    e.stopPropagation();
-    return false;
-  }
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   initWalkingCat();
   initShowAllUpdates();
+  renderPublications();
   renderResearch();
   renderProjects();
   renderFooter();
@@ -1066,31 +967,5 @@ document.addEventListener("DOMContentLoaded", () => {
   toggleProjectsBtn.addEventListener("click", () => {
     projectsExpanded = !projectsExpanded;
     renderProjects();
-  });
-
-  const contactEmail = document.getElementById("contactEmail");
-  const emailAddr = "kaifimteyaz.k" + "@" + "gmail.com";
-  contactEmail.textContent = "Email";
-  contactEmail.href = "mailto:" + emailAddr;
-  contactEmail.title = emailAddr;
-
-  contactEmail.addEventListener("click", (e) => {
-    e.preventDefault();
-    const gmail =
-      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-      encodeURIComponent(emailAddr);
-    const start = Date.now();
-    const onBlur = () => {
-      cleanup();
-    };
-    const cleanup = () => window.removeEventListener("blur", onBlur);
-    window.addEventListener("blur", onBlur);
-    window.location.href = "mailto:" + emailAddr;
-    setTimeout(() => {
-      cleanup();
-      if (Date.now() - start < 1500 && document.hasFocus()) {
-        window.open(gmail, "_blank", "noopener,noreferrer");
-      }
-    }, 800);
   });
 });
