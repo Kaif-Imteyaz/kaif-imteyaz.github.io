@@ -53,7 +53,7 @@ const publications = [
   {
     title: "Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in Generative UI Tools",
     authors: "Kashif Imteyaz, Kaif Imteyaz, Nakul Rajpal, Kaif Shaikh, Michael Muller and Saiph Savage",
-    status: "Published at AAAI/AIES 2026",
+    status: "Published at AAAI/ACM AIES 26",
     description:
       "Developed a benchmark to measure authenticity gaps between generated reasoning traces and actual model behavior through systematic evaluation and interpretability analysis.",
     image: "public/res/design.png",
@@ -69,8 +69,15 @@ const publications = [
 
 const research = [
   {
+    title: "Video PhysioBench: Benchmarking AI-Generated Videos for Rehabilitation",
+    authors: "Kaif Imteyaz, Saba Shahin, Mohd Abu Talha, Shikha Kukreti",
+    status: "Ongoing Research",
+    description:
+      "Developing a framework to evaluate the clinical accuracy and biomechanical correctness of AI-generated rehabilitation exercise videos.",
+  },
+  {
     title: "Episode-Aware PM2.5 Forecasting Across India",
-    authors: "Md Kaif Imteyaz",
+    // authors: "Kaif Imteyaz",
     status: "Spatiotemporal Deep Learning ",
     description:
       "Designed a spatiotemporal deep learning model for country-level PM2.5 forecasting over a 140x124 grid at 25 km resolution, predicting 16 future hours from a 10-hour lookback across 26 input channels with no future meteorological context.",
@@ -79,7 +86,7 @@ const research = [
   },
   {
     title: "CATS: Culturally Adaptive Therapeutic System",
-    authors: "Md Kaif Imteyaz",
+    // authors: "Kaif Imteyaz",
     status: "Agentic AI | Final Undergraduate Project",
     description:
       "Designed an agentic AI system for physiotherapists that generates personalized exercise videos aligned with patients' cultural backgrounds, while providing real-time AI posture analysis, automated exercise monitoring, and intelligent voice coaching to support rehabilitation and treatment adherence.",
@@ -893,7 +900,7 @@ function renderResearch() {
         </div>
         <div class="research-content">
           <h3 class="research-title">${r.title}</h3>
-          <!-- <p class="research-authors">Author: ${r.authors}</p> -->
+          ${r.authors ? `<p class="research-authors">Authors: ${r.authors.replace("Kaif Imteyaz", "<strong>Kaif Imteyaz</strong>")}</p>` : ""}
           <p class="project-meta">${r.status}</p>
           <p class="research-description">${r.description}</p>
           ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="project-link">${r.linkText}</a>` : ""}
@@ -935,9 +942,218 @@ function renderProjects() {
 }
 
 function renderFooter() {
-  const year = new Date().getFullYear();
   const siteName = document.querySelector(".logo").textContent.trim();
-  footerText.textContent = `© ${year} ${siteName}`;
+  footerText.textContent = siteName;
+}
+
+async function initContributionsSnake() {
+  const canvas = document.getElementById("contributionsSnake");
+  if (!canvas) {
+    console.error("Contribution snake canvas is missing.");
+    return;
+  }
+
+  const context = canvas.getContext("2d");
+  if (!context) {
+    console.error("Could not initialize the contribution snake canvas.");
+    return;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  let payload;
+  try {
+    const response = await fetch(
+      "https://github-contributions-api.jogruber.de/v4/Kaif-Imteyaz?y=last",
+    );
+    if (!response.ok) {
+      throw new Error(`Contribution API returned ${response.status}`);
+    }
+    payload = await response.json();
+  } catch (error) {
+    console.error("Could not load contribution data for the snake animation:", error);
+    return;
+  }
+
+  if (!payload || !Array.isArray(payload.contributions)) {
+    console.error("Contribution API returned an invalid response.");
+    return;
+  }
+
+  const contributions = payload.contributions
+    .filter(
+      (day) =>
+        day &&
+        typeof day.date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(day.date) &&
+        !Number.isNaN(Date.parse(`${day.date}T00:00:00Z`)) &&
+        Number.isFinite(day.count) &&
+        day.count >= 0,
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (contributions.length === 0) {
+    console.error("Contribution API returned no valid daily records.");
+    return;
+  }
+
+  const columns = 53;
+  const rows = 7;
+  const cellSize = 10;
+  const cellStep = 12;
+  const initialSnakeLength = 3;
+  const stepDelay = 220;
+  const visibleContributions = contributions.slice(
+    -(columns * rows - new Date(`${contributions[0].date}T00:00:00Z`).getUTCDay()),
+  );
+  const firstDay = new Date(
+    `${visibleContributions[0].date}T00:00:00Z`,
+  ).getUTCDay();
+  const contributionLevels = Array(columns * rows).fill(0);
+  visibleContributions.forEach((day, index) => {
+    const level =
+      Number.isInteger(day.level) && day.level >= 0 && day.level <= 4
+        ? day.level
+        : day.count === 0
+          ? 0
+          : day.count < 3
+            ? 1
+            : day.count < 6
+              ? 2
+              : day.count < 10
+                ? 3
+                : 4;
+    contributionLevels[firstDay + index] = level;
+  });
+
+  const path = [];
+
+  for (let row = 0; row < rows; row += 1) {
+    for (let step = 0; step < columns; step += 1) {
+      const column = row % 2 === 0 ? step : columns - 1 - step;
+      path.push({ column, row, gridIndex: column * rows + row });
+    }
+  }
+
+  const initialSnake = () => [
+    { pathIndex: 2, level: 4 },
+    { pathIndex: 1, level: 1 },
+    { pathIndex: 0, level: 1 },
+  ];
+  const eaten = new Set();
+  let snake = initialSnake();
+  let headIndex = initialSnakeLength;
+
+  for (let index = 0; index < initialSnakeLength; index += 1) {
+    eaten.add(index);
+  }
+
+  function drawSnake() {
+    const colors = ["#eeeeee", "#c6e48b", "#7bc96f", "#239a3b", "#196127"];
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    eaten.forEach((index) => {
+      const cell = path[index];
+      context.fillStyle = colors[0];
+      context.fillRect(
+        27 + cell.column * cellStep,
+        20 + cell.row * cellStep,
+        cellSize,
+        cellSize,
+      );
+    });
+
+    snake.forEach((segment) => {
+      const cell = path[segment.pathIndex];
+      context.fillStyle = colors[segment.level];
+      context.fillRect(
+        27 + cell.column * cellStep,
+        20 + cell.row * cellStep,
+        cellSize,
+        cellSize,
+      );
+    });
+
+    const headSegment = snake[0];
+    const headCell = path[headSegment.pathIndex];
+    const neckCell = path[snake[1].pathIndex];
+    let directionX = Math.sign(headCell.column - neckCell.column);
+    let directionY = Math.sign(headCell.row - neckCell.row);
+    if (directionX === 0 && directionY === 0) directionX = 1;
+
+    const centerX = 27 + headCell.column * cellStep + cellSize / 2;
+    const centerY = 20 + headCell.row * cellStep + cellSize / 2;
+    const eyes = [
+      [
+        centerX + directionX * 2 - directionY * 2,
+        centerY + directionY * 2 + directionX * 2,
+      ],
+      [
+        centerX + directionX * 2 + directionY * 2,
+        centerY + directionY * 2 - directionX * 2,
+      ],
+    ];
+    context.fillStyle = colors[headSegment.level];
+    context.fillRect(
+      27 + headCell.column * cellStep,
+      20 + headCell.row * cellStep,
+      cellSize,
+      cellSize,
+    );
+    context.strokeStyle = "#ffffff";
+    context.lineWidth = 1;
+    context.strokeRect(
+      27 + headCell.column * cellStep + 0.5,
+      20 + headCell.row * cellStep + 0.5,
+      cellSize - 1,
+      cellSize - 1,
+    );
+    context.fillStyle = "#ffffff";
+    eyes.forEach(([eyeX, eyeY]) => {
+      context.beginPath();
+      context.arc(eyeX, eyeY, 1.7, 0, Math.PI * 2);
+      context.fill();
+    });
+    context.fillStyle = "#1a1a17";
+    eyes.forEach(([eyeX, eyeY]) => {
+      context.beginPath();
+      context.arc(
+        eyeX + directionX * 0.4,
+        eyeY + directionY * 0.4,
+        0.8,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    });
+  }
+
+  function advanceSnake() {
+    if (headIndex >= path.length) {
+      headIndex = initialSnakeLength;
+      snake = initialSnake();
+      eaten.clear();
+      for (let index = 0; index < initialSnakeLength; index += 1) {
+        eaten.add(index);
+      }
+    }
+
+    const gridIndex = path[headIndex].gridIndex;
+    const level = contributionLevels[gridIndex];
+    eaten.add(headIndex);
+    snake.unshift({ pathIndex: headIndex, level: 4 });
+    if (level > 0) {
+      snake[snake.length - 1].level = level;
+    } else {
+      snake.pop();
+    }
+    drawSnake();
+    headIndex += 1;
+    window.setTimeout(advanceSnake, stepDelay);
+  }
+
+  drawSnake();
+  window.setTimeout(advanceSnake, stepDelay);
 }
 
 function initScrollTop() {
@@ -960,6 +1176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderResearch();
   renderProjects();
   renderFooter();
+  initContributionsSnake();
   initScrollTop();
   initMobileMenu();
   initThemeToggle();
